@@ -1,10 +1,13 @@
 
 function value(id) {
-  return document.getElementById(id).value.trim();
+  const element = document.getElementById(id);
+  return element ? element.value.trim() : "";
 }
 
 function render(id, items) {
   const box = document.getElementById(id);
+  if (!box) return;
+
   box.innerHTML = "";
 
   items.forEach((item, index) => {
@@ -16,6 +19,7 @@ function render(id, items) {
 
     const content = document.createElement("p");
     content.textContent = item;
+    content.style.whiteSpace = "pre-wrap";
 
     const copy = document.createElement("button");
     copy.className = "copy-btn";
@@ -35,62 +39,143 @@ function render(id, items) {
   });
 }
 
+// TOOL 1: VIDEO IDEAS
+
 function generateIdeas() {
   const niche = value("ideaNiche");
   const format = value("ideaFormat");
 
   if (!niche) return alert("Enter a channel topic.");
 
-  const concepts = format === "shorts" ? [
-    ["The Unexpected Twist", "Start with an ordinary situation about TOPIC, then reveal a surprising ending."],
-    ["POV: TOPIC", "Show a relatable situation from the viewer's perspective."],
-    ["Expectation vs Reality", "Compare what people expect from TOPIC with what actually happens."],
-    ["Three Types of People", "Introduce three funny or interesting personalities related to TOPIC."],
-    ["The Big Mistake", "Show a common mistake people make with TOPIC and how to avoid it."],
-    ["One-Minute Challenge", "Create a quick challenge involving TOPIC."],
-    ["Things Nobody Tells You", "Reveal three lesser-known facts about TOPIC."],
-    ["A Day With TOPIC", "Show a fast-paced mini-story around TOPIC."],
-    ["The Impossible Choice", "Give viewers two funny or difficult choices about TOPIC."],
-    ["The Ultimate Test", "Put an idea related to TOPIC to the test and reveal the result."]
-  ] : [
-    ["Beginner's Guide", "Explain TOPIC from the basics through practical examples."],
-    ["Myth vs Reality", "Investigate five popular beliefs about TOPIC."],
-    ["Complete Challenge", "Build a challenge around TOPIC and document the process."],
-    ["Top Ten List", "Rank ten interesting examples related to TOPIC."],
-    ["Common Mistakes", "Explain mistakes beginners make with TOPIC."],
-    ["Deep Dive", "Explore the history, details and interesting facts about TOPIC."],
-    ["Comparison", "Compare two approaches to TOPIC using clear criteria."],
-    ["Tutorial", "Teach viewers how to approach TOPIC step by step."],
-    ["Case Study", "Explore an example involving TOPIC and what can be learned."],
-    ["Questions Answered", "Answer ten common questions about TOPIC."]
+  const ideas = [
+    {
+      title: "The Relatable Problem",
+      concept: `Show a situation every ${niche} fan can recognize. Start with the problem, exaggerate it and finish with an unexpected reaction.`,
+      hook: `If you know anything about ${niche}, you have experienced this!`,
+      ending: "Ask viewers if this has happened to them."
+    },
+    {
+      title: "Expectation vs Reality",
+      concept: `Show what people expect from ${niche}, then contrast it with what actually happens.`,
+      hook: `What people think ${niche} is like versus reality.`,
+      ending: "Finish with the funniest contrast."
+    },
+    {
+      title: "The Biggest Mistake",
+      concept: `Show a common mistake connected to ${niche}. Demonstrate the wrong approach and a better alternative.`,
+      hook: `Stop making this mistake with ${niche}!`,
+      ending: "Give viewers one useful takeaway."
+    },
+    {
+      title: "Three Different Types",
+      concept: `Create three characters or examples representing different types of people interested in ${niche}.`,
+      hook: `There are three types of people when it comes to ${niche}.`,
+      ending: "Ask viewers which type they are."
+    },
+    {
+      title: "The Unexpected Challenge",
+      concept: `Create a simple challenge involving ${niche}. Set a clear goal, introduce a complication and reveal the result.`,
+      hook: `Can this challenge actually be completed?`,
+      ending: "Reveal the result."
+    },
+    {
+      title: "A Surprising Discovery",
+      concept: `Explore one surprising detail about ${niche}. Build curiosity before revealing the explanation.`,
+      hook: `Most people overlook this about ${niche}.`,
+      ending: "Leave viewers with a surprising takeaway."
+    },
+    {
+      title: "The Beginner vs Expert",
+      concept: `Show how a beginner and an experienced person approach the same situation involving ${niche}.`,
+      hook: `Beginner versus expert: who does it better?`,
+      ending: "Compare their results."
+    },
+    {
+      title: "The Impossible Choice",
+      concept: `Present two interesting choices related to ${niche}. Explain the consequences of each choice.`,
+      hook: `You can only choose one. Which would it be?`,
+      ending: "Ask viewers to choose in the comments."
+    },
+    {
+      title: "The Mini Story",
+      concept: `Create a short story about someone dealing with a situation involving ${niche}. Introduce a problem and resolve it with a twist.`,
+      hook: `Everything was going normally until this happened...`,
+      ending: "Finish with an unexpected reveal."
+    },
+    {
+      title: "The Ultimate Test",
+      concept: `Test an idea, method or assumption connected to ${niche}. Explain the test and reveal what happened.`,
+      hook: `Does this really work? Let's find out.`,
+      ending: "Show the result and invite viewers to share their opinions."
+    }
   ];
 
-  const results = concepts.map((idea, i) =>
-    `${i + 1}. ${idea[0]}: ${idea[1].replaceAll("TOPIC", niche)}\n\nHOOK: "Have you ever wondered about ${niche}?"\n\nSTORYLINE: Introduce the situation, show the main example, build interest and finish with a useful or entertaining payoff.\n\nENDING: Ask viewers what they think about ${niche}.`
-  );
+  const results = ideas.map((idea, i) => {
+    if (format === "shorts") {
+      return `${i + 1}. ${idea.title}
+
+CONCEPT:
+${idea.concept}
+
+HOOK:
+${idea.hook}
+
+SCENES:
+1. Introduce the situation.
+2. Show the main event.
+3. Build interest with a complication.
+4. Deliver the payoff.
+
+ENDING:
+${idea.ending}`;
+    }
+
+    return `${i + 1}. ${idea.title}
+
+VIDEO CONCEPT:
+${idea.concept}
+
+INTRO:
+${idea.hook}
+
+VIDEO STRUCTURE:
+1. Introduce the topic.
+2. Explain the background.
+3. Show three detailed examples.
+4. Include an interesting complication.
+5. Finish with the main takeaway.
+
+ENDING:
+${idea.ending}`;
+  });
 
   render("ideaResults", results);
 }
 
+// TOOL 2: TITLE GENERATOR
+
 function generateTitles() {
   const topic = value("titleTopic");
+
   if (!topic) return alert("Enter a video topic.");
 
-  const patterns = [
-    `The Truth About ${topic}`,
-    `10 Things You Didn't Know About ${topic}`,
-    `I Tried ${topic} — Here's What Happened`,
-    `The Biggest Mistake People Make With ${topic}`,
-    `${topic}: Beginner's Guide`,
-    `What Happens When You Try ${topic}?`,
-    `Everything You Need to Know About ${topic}`,
-    `Why Is Everyone Talking About ${topic}?`,
-    `${topic}: Expectations vs Reality`,
-    `5 Surprising Facts About ${topic}`
+  const titles = [
+    `Nobody Talks About This Side of ${topic}`,
+    `I Didn't Expect This to Happen With ${topic}`,
+    `${topic}: What Everyone Gets Wrong`,
+    `The Most Unexpected Thing About ${topic}`,
+    `Why ${topic} Is More Interesting Than You Think`,
+    `This Changed the Way I Look at ${topic}`,
+    `${topic} Explained in a Way That Actually Makes Sense`,
+    `The Reality of ${topic Nobody Shows You`,
+    `What Happens When You Take ${topic} Too Far?`,
+    `I Have One Question About ${topic}...`
   ];
 
-  render("titleResults", patterns);
+  render("titleResults", titles);
 }
+
+// TOOL 3: DESCRIPTION BUILDER
 
 function generateDescription() {
   const topic = value("descriptionTopic");
@@ -98,35 +183,43 @@ function generateDescription() {
 
   if (!topic) return alert("Enter a video topic.");
 
-  const hashtag = topic.replace(/[^a-zA-Z0-9]/g, "");
+  const hashtag = topic
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 3)
+    .map(word => "#" + word.replace(/[^a-zA-Z0-9]/g, ""))
+    .join(" ");
 
   const description =
-`🎬 ${topic} | Watch the full video!
+`Welcome back!
 
-Welcome back to the channel!
+Today we're covering: ${topic}
 
-${details || `In this video, we explore ${topic}, share interesting moments and take a closer look at what makes this topic worth watching.`}
+${details || `This video explores ${topic} and shares the main moments, examples and takeaways.`}
 
-📌 IN THIS VIDEO:
+WHAT TO EXPECT:
 • An introduction to ${topic}
-• Main highlights and important moments
-• Interesting information and examples
-• A conclusion with key takeaways
+• The main moments and highlights
+• Interesting examples
+• A final takeaway
 
-💬 JOIN THE DISCUSSION:
-What was your favourite part? Share your thoughts in the comments.
+JOIN THE DISCUSSION:
+What did you think of this video?
+Share your opinion in the comments.
 
-👍 SUPPORT THE CHANNEL:
-• Like this video if you enjoyed it.
-• Subscribe for more videos.
-• Share this video with someone who would enjoy it.
+If you enjoyed the content:
+• Like the video.
+• Subscribe for more.
+• Share it with someone who would enjoy it.
 
-🔔 Turn on notifications for future uploads.
+Thanks for watching!
 
-#${hashtag} #YouTube #ContentCreator #Entertainment`;
+${hashtag} #YouTube #CreatorPilot`;
 
   render("descriptionResults", [description]);
 }
+
+// TOOL 4: SHORTS SCRIPT PLANNER
 
 function generateShort() {
   const topic = value("shortTopic");
@@ -134,26 +227,85 @@ function generateShort() {
 
   if (!topic) return alert("Enter a Shorts topic.");
 
-  const openings = {
-    comedy: `HOOK: "Why does this always happen?!"\n\nSCENE 1: Set up a relatable situation involving ${topic}.\nDIALOGUE: Character 1 explains the situation confidently.\nSCENE 2: Character 2 misunderstands everything.\nDIALOGUE: Add a surprising or funny response.\nSCENE 3: Reveal an unexpected punchline.\nENDING: Finish with a funny reaction or twist.`,
-    educational: `HOOK: "Here is something interesting about ${topic}."\n\nSCENE 1: Introduce the question.\nSCENE 2: Explain the first important fact.\nSCENE 3: Give a simple example.\nSCENE 4: Summarize the useful takeaway.\nENDING: Ask viewers what they want explained next.`,
-    storytelling: `HOOK: "This started as a normal day..."\n\nSCENE 1: Introduce the main character and ${topic}.\nSCENE 2: Something unexpected happens.\nSCENE 3: Build suspense through a new discovery.\nSCENE 4: Reveal the outcome.\nENDING: Finish with a memorable twist.`,
-    entertainment: `HOOK: "You need to see this!"\n\nSCENE 1: Introduce ${topic} visually.\nSCENE 2: Show the main entertaining moment.\nSCENE 3: Add a surprising development.\nSCENE 4: Deliver the main payoff.\nENDING: Ask viewers for their reaction.`
+  const scripts = {
+    comedy: `HOOK (0–3 seconds):
+Character 1: "I have a brilliant idea about ${topic}!"
+
+SCENE 1 (3–10 seconds):
+Character 2: "Are you sure this is going to work?"
+Character 1: "Trust me. I know exactly what I'm doing."
+
+SCENE 2 (10–20 seconds):
+Show Character 1 trying the idea.
+Something unexpected goes wrong.
+
+SCENE 3 (20–30 seconds):
+Character 2: "You said you knew what you were doing!"
+Character 1: "I never said it would work!"
+
+ENDING:
+Finish with a funny reaction or visual punchline.`,
+
+    educational: `HOOK (0–3 seconds):
+"Here are three things to understand about ${topic}."
+
+SCENE 1 (3–10 seconds):
+Introduce the first important point.
+
+SCENE 2 (10–20 seconds):
+Explain the second point with a simple example.
+
+SCENE 3 (20–30 seconds):
+Share the third point and explain why it matters.
+
+ENDING:
+Summarize the main lesson in one sentence.`,
+
+    storytelling: `HOOK (0–3 seconds):
+"It started with one simple decision about ${topic}..."
+
+SCENE 1 (3–10 seconds):
+Introduce the main character and situation.
+
+SCENE 2 (10–20 seconds):
+Something unexpected changes the situation.
+
+SCENE 3 (20–30 seconds):
+Reveal how the character responds.
+
+ENDING:
+Finish with a twist that connects to the opening.`,
+
+    entertainment: `HOOK (0–3 seconds):
+"You won't expect what happens next!"
+
+SCENE 1 (3–10 seconds):
+Introduce ${topic} with an interesting visual.
+
+SCENE 2 (10–20 seconds):
+Show the main event or entertaining moment.
+
+SCENE 3 (20–30 seconds):
+Introduce a surprising development.
+
+ENDING:
+Deliver the payoff and ask viewers for their reaction.`
   };
 
   const script =
 `YOUTUBE SHORTS SCRIPT
+
 TOPIC: ${topic}
 STYLE: ${style}
-SUGGESTED LENGTH: 25–40 seconds
+TARGET LENGTH: 25–40 seconds
 
-${openings[style]}
+${scripts[style] || scripts.entertainment}
 
 EDITING NOTES:
-• Use captions for important dialogue.
-• Keep scene changes clear and purposeful.
-• Use suitable background audio.
-• Make the opening understandable without a long introduction.
+• Add readable captions.
+• Keep each scene focused.
+• Use clear audio.
+• Avoid unnecessary introductions.
 
 CALL TO ACTION:
 "Follow for more videos!"`;
@@ -161,26 +313,43 @@ CALL TO ACTION:
   render("shortResults", [script]);
 }
 
+// TOOL 5: CONTENT CALENDAR
+
 function getCalendar() {
   try {
-    return JSON.parse(localStorage.getItem("creatorPilotCalendar")) || [];
+    const saved = JSON.parse(
+      localStorage.getItem("creatorPilotCalendar")
+    );
+    return Array.isArray(saved) ? saved : [];
   } catch {
     return [];
   }
 }
 
 function saveCalendar(items) {
-  localStorage.setItem("creatorPilotCalendar", JSON.stringify(items));
+  try {
+    localStorage.setItem(
+      "creatorPilotCalendar",
+      JSON.stringify(items)
+    );
+  } catch {
+    alert("Could not save calendar on this device.");
+  }
 }
 
 function showCalendar() {
   const box = document.getElementById("calendarResults");
+  if (!box) return;
+
   box.innerHTML = "";
 
-  const items = getCalendar().sort((a, b) => a.date.localeCompare(b.date));
+  const items = getCalendar().sort((a, b) =>
+    a.date.localeCompare(b.date)
+  );
 
   if (!items.length) {
-    box.textContent = "Your calendar is empty. Add a video to get started.";
+    box.textContent =
+      "Your calendar is empty. Add a video to get started.";
     return;
   }
 
@@ -217,10 +386,18 @@ function addCalendarItem() {
   const title = value("calendarTitle");
   const date = value("calendarDate");
 
-  if (!title || !date) return alert("Enter a title and date.");
+  if (!title || !date) {
+    return alert("Enter a title and date.");
+  }
 
   const items = getCalendar();
-  items.push({ title, date, status: "Planned" });
+
+  items.push({
+    title,
+    date,
+    status: "Planned"
+  });
+
   saveCalendar(items);
 
   document.getElementById("calendarTitle").value = "";
@@ -231,29 +408,34 @@ function addCalendarItem() {
 
 function generateCalendar() {
   const ideas = [
-    "Introduce your channel topic",
-    "Share a beginner's tip",
-    "Create a funny or relatable moment",
-    "Answer a common viewer question",
+    "Introduce your channel",
+    "Share a useful tip",
+    "Create a relatable video",
+    "Answer a common question",
     "Share an interesting fact",
-    "Make an expectation versus reality video",
-    "Create a short tutorial",
+    "Expectation vs Reality",
+    "Create a tutorial",
     "Explore a common mistake",
-    "Share a mini-story",
-    "Make a comparison video"
+    "Make a mini story",
+    "Create a comparison"
   ];
 
   const items = getCalendar();
+  const existingDates = new Set(items.map(item => item.date));
 
   for (let i = 0; i < 30; i++) {
     const date = new Date();
     date.setDate(date.getDate() + i);
 
-    items.push({
-      title: ideas[i % ideas.length],
-      date: date.toISOString().slice(0, 10),
-      status: "Planned"
-    });
+    const dateString = date.toISOString().slice(0, 10);
+
+    if (!existingDates.has(dateString)) {
+      items.push({
+        title: ideas[i % ideas.length],
+        date: dateString,
+        status: "Planned"
+      });
+    }
   }
 
   saveCalendar(items);
