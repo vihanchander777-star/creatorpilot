@@ -4,121 +4,138 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CreatorPilot - Video Idea Studio</title>
+<title>CreatorPilot | Creator Studio</title>
 <style>
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;background:#0b1020;color:#f8fafc;font-family:Arial,sans-serif}
-header{padding:20px 6%;border-bottom:1px solid #283650;display:flex;justify-content:space-between}
-.logo{font-size:23px;font-weight:bold}
-.logo span{color:#38bdf8}
-.hero{text-align:center;padding:45px 18px 25px}
-.hero h1{font-size:38px}
-.hero p{color:#aab6ca;line-height:1.6}
-main{max-width:720px;margin:20px auto 60px;padding:20px}
-.panel{background:#151e32;border:1px solid #283650;border-radius:16px;padding:24px}
+header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #283650}
+.logo{font-size:24px;font-weight:bold}
+.logo span,.accent{color:#38bdf8}
+nav a{color:#d5deed;text-decoration:none;margin-left:16px;font-size:14px}
+.hero{text-align:center;padding:75px 20px 55px}
+.tag{color:#38bdf8;letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(36px,7vw,58px);margin:18px 0}
+.hero p{color:#aab6ca;line-height:1.7;max-width:570px;margin:auto}
+.button{display:inline-block;background:#38bdf8;color:#07111f;padding:13px 20px;border-radius:9px;text-decoration:none;font-weight:bold;margin-top:24px}
+section{scroll-margin-top:20px}
+.section-title{text-align:center;margin:45px 15px 25px}
+.section-title p{color:#94a3b8}
+.tools{max-width:1000px;margin:25px auto 65px;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
+.tool{background:#151e32;padding:24px;border:1px solid #283650;border-radius:14px}
+.tool p{color:#aab6ca;line-height:1.6}
+.icon{font-size:28px}
+.tool a{color:#38bdf8;text-decoration:none;font-weight:bold}
+.soon{font-size:11px;color:#fbbf24}
+.generator{max-width:700px;margin:25px auto 75px;padding:25px;background:#151e32;border:1px solid #283650;border-radius:15px}
 label{display:block;margin:18px 0 8px;font-weight:bold}
 input,select{width:100%;padding:14px;background:#0b1020;color:white;border:1px solid #40516c;border-radius:9px;font-size:16px}
-button{padding:14px 18px;border:0;border-radius:9px;background:#38bdf8;color:#07111f;font-weight:bold;font-size:15px;cursor:pointer}
+button{padding:13px 18px;border:0;border-radius:9px;background:#38bdf8;color:#07111f;font-weight:bold;font-size:15px;cursor:pointer}
 .generate{width:100%;margin-top:22px}
-.results{margin-top:25px}
 .idea{background:#0b1020;border:1px solid #34445e;border-radius:10px;padding:16px;margin:12px 0;line-height:1.5}
 .idea button{padding:8px 12px;margin-top:10px;font-size:13px}
-.small{color:#94a3b8;font-size:13px}
-footer{text-align:center;color:#94a3b8;padding:25px}
+footer{text-align:center;color:#94a3b8;padding:25px;border-top:1px solid #283650}
+@media(max-width:500px){nav a{margin-left:7px;font-size:12px}.hero{padding-top:55px}}
 </style>
 </head>
 <body>
+
 <header>
 <div class="logo">Creator<span>Pilot</span></div>
-<div>Video Idea Studio</div>
+<nav><a href="#home">Home</a><a href="#tools">Tools</a><a href="#generator">Try it</a></nav>
 </header>
 
-<section class="hero">
-<h1>Find your next <span style="color:#38bdf8">big idea.</span></h1>
-<p>Explore fresh YouTube video concepts for your channel.</p>
+<section class="hero" id="home">
+<div class="tag">YOUR CREATOR JOURNEY STARTS HERE</div>
+<h1>Create better.<br><span class="accent">Grow smarter.</span></h1>
+<p>Plan your YouTube content, discover fresh ideas and organise your creative workflow in one place.</p>
+<a class="button" href="#generator">Explore Free Tool</a>
 </section>
 
-<main>
-<div class="panel">
-<h2>Video Idea Generator</h2>
-<p class="small">Choose your niche and video format.</p>
+<section id="tools">
+<div class="section-title">
+<h2>Explore Creator Tools</h2>
+<p>Everything you need to plan your next video.</p>
+</div>
+<div class="tools">
+<div class="tool"><div class="icon">💡</div><h3>Video Ideas</h3><p>Discover ideas for your next upload.</p><a href="#generator">Open tool →</a></div>
+<div class="tool"><div class="icon">✍️</div><h3>Title Generator</h3><p>Explore engaging video titles.</p><span class="soon">COMING SOON</span></div>
+<div class="tool"><div class="icon">📝</div><h3>Description Builder</h3><p>Prepare organised descriptions.</p><span class="soon">COMING SOON</span></div>
+<div class="tool"><div class="icon">🎬</div><h3>Shorts Planner</h3><p>Structure your short videos.</p><span class="soon">COMING SOON</span></div>
+<div class="tool"><div class="icon">📅</div><h3>Content Calendar</h3><p>Organise your publishing schedule.</p><span class="soon">COMING SOON</span></div>
+</div>
+</section>
 
+<section id="generator">
+<div class="section-title">
+<h2>Video Idea Studio</h2>
+<p>Find your next video idea in seconds.</p>
+</div>
+<div class="generator">
+<h3>Video Idea Generator</h3>
 <label for="niche">Your channel niche</label>
-<input id="niche" placeholder="Example: Technology, gaming, education">
-
+<input id="niche" placeholder="Example: Comedy, gaming, technology">
 <label for="format">Video format</label>
 <select id="format">
 <option>YouTube Shorts</option>
 <option>Long-form videos</option>
 </select>
-
 <button class="generate" onclick="generateIdeas()">Generate 5 ideas</button>
-
-<div class="results" id="results" aria-live="polite"></div>
+<div id="results" aria-live="polite"></div>
 </div>
-</main>
+</section>
 
 <footer>CreatorPilot © 2026 · Built for creators</footer>
 
 <script>
 function generateIdeas(){
- const niche=document.getElementById("niche").value.trim();
- const format=document.getElementById("format").value;
- const results=document.getElementById("results");
+const niche=document.getElementById("niche").value.trim();
+const format=document.getElementById("format").value;
+const results=document.getElementById("results");
+if(!niche){results.textContent="Please enter your channel niche first.";return;}
 
- if(!niche){
-  results.innerHTML="<p>Please enter your channel niche first.</p>";
-  return;
- }
+const shorts=[
+"5 surprising facts about NICHE",
+"The biggest mistake beginners make in NICHE",
+"3 things I wish I knew about NICHE",
+"Is NICHE changing? Here's what to know",
+"One useful NICHE tip you can try today"
+];
+const long=[
+"The complete beginner's guide to NICHE",
+"7 important lessons about NICHE",
+"What nobody explains about NICHE",
+"Common NICHE mistakes and how to avoid them",
+"How NICHE could change over the next five years"
+];
+const ideas=format==="YouTube Shorts"?shorts:long;
+results.replaceChildren();
+const heading=document.createElement("h3");
+heading.textContent="Your 5 video ideas";
+results.appendChild(heading);
 
- const shortTemplates=[
-  "5 surprising facts about NICHE",
-  "The biggest mistake beginners make in NICHE",
-  "3 things I wish I knew about NICHE",
-  "Is NICHE changing? Here's what to know",
-  "One useful NICHE tip you can try today"
- ];
-
- const longTemplates=[
-  "The complete beginner's guide to NICHE",
-  "7 important lessons about NICHE",
-  "What nobody explains about NICHE",
-  "Common NICHE mistakes and how to avoid them",
-  "How NICHE could change over the next five years"
- ];
-
- const templates=format==="YouTube Shorts"?shortTemplates:longTemplates;
-
- results.innerHTML="<h3>Your video ideas</h3>";
-
- templates.forEach((template,index)=>{
-  const idea=template.replaceAll("NICHE",niche);
-  const card=document.createElement("div");
-  card.className="idea";
-
-  const title=document.createElement("strong");
-  title.textContent=(index+1)+". "+idea;
-
-  const copy=document.createElement("button");
-  copy.textContent="Copy idea";
-  copy.onclick=()=>{
-   if(navigator.clipboard && window.isSecureContext){
-    navigator.clipboard.writeText(idea).then(()=>{
-     copy.textContent="Copied!";
-    }).catch(()=>{
-     copy.textContent="Copy unavailable";
-    });
-   }else{
-    copy.textContent="Copy unavailable";
-   }
-  };
-
-  card.appendChild(title);
-  card.appendChild(document.createElement("br"));
-  card.appendChild(copy);
-  results.appendChild(card);
- });
+ideas.forEach((template,i)=>{
+const idea=template.replaceAll("NICHE",niche);
+const card=document.createElement("div");
+card.className="idea";
+const title=document.createElement("strong");
+title.textContent=(i+1)+". "+idea;
+const copy=document.createElement("button");
+copy.textContent="Copy idea";
+copy.onclick=async()=>{
+try{
+await navigator.clipboard.writeText(idea);
+copy.textContent="Copied!";
+}catch(e){
+copy.textContent="Copy unavailable";
+}
+};
+card.append(title,document.createElement("br"),copy);
+results.appendChild(card);
+});
 }
 </script>
 </body>
 </html>
+
+
