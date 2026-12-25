@@ -2,15 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="CreatorPilot helps YouTube creators plan videos, generate titles, write descriptions and organize content.">
-  <title>CreatorPilot - YouTube Creator Tools</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CreatorPilot YouTube planning and creator tools.">
+  <title>CreatorPilot | Creator Studio</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="navbar">
-  <a href="#" class="logo">Creator<span>Pilot</span></a>
+  <a class="logo" href="#home">Creator<span>Pilot</span></a>
   <nav>
     <a href="#home">Home</a>
     <a href="#tools">Tools</a>
@@ -20,51 +20,52 @@
 
 <main>
 <section class="hero" id="home">
-  <p class="eyebrow">YOUR YOUTUBE CREATOR TOOLKIT</p>
-  <h1>Create better videos.<br><span>Plan smarter.</span></h1>
-  <p>Simple tools to help you plan, write and organize your YouTube content.</p>
-  <a href="#tools" class="primary-btn">Explore tools</a>
+  <span class="eyebrow">YOUR CREATOR STUDIO</span>
+  <h1>Turn your ideas into<br><span>better content.</span></h1>
+  <p>Plan videos, create scripts, write descriptions and organize your YouTube channel.</p>
+  <a href="#tools" class="primary-btn">Explore all tools →</a>
 </section>
 
-<section class="tools-section" id="tools">
+<section id="tools" class="section">
   <div class="section-heading">
-    <p class="eyebrow">CREATOR TOOLKIT</p>
-    <h2>Everything you need to plan content</h2>
+    <span class="eyebrow">CREATOR TOOLKIT</span>
+    <h2>Your content workspace</h2>
+    <p>Five tools to help organize your creative workflow.</p>
   </div>
 
   <div class="tool-grid">
-    <a class="tool-card" href="#ideas">
+    <a href="#ideas" class="tool-card">
       <span class="tool-icon">💡</span>
       <h3>Video Ideas</h3>
-      <p>Discover ideas for your next video.</p>
+      <p>Find concepts, hooks and storylines.</p>
       <span class="card-link">Open tool →</span>
     </a>
 
-    <a class="tool-card" href="#titles">
+    <a href="#titles" class="tool-card">
       <span class="tool-icon">✍️</span>
       <h3>Title Generator</h3>
-      <p>Create engaging YouTube titles.</p>
+      <p>Explore different title approaches.</p>
       <span class="card-link">Open tool →</span>
     </a>
 
-    <a class="tool-card" href="#descriptions">
+    <a href="#descriptions" class="tool-card">
       <span class="tool-icon">📝</span>
       <h3>Description Builder</h3>
-      <p>Build descriptions for your videos.</p>
+      <p>Write structured video descriptions.</p>
       <span class="card-link">Open tool →</span>
     </a>
 
-    <a class="tool-card" href="#shorts">
+    <a href="#shorts" class="tool-card">
       <span class="tool-icon">🎬</span>
       <h3>Shorts Planner</h3>
-      <p>Plan short-form video scripts.</p>
+      <p>Plan scenes, dialogue and hooks.</p>
       <span class="card-link">Open tool →</span>
     </a>
 
-    <a class="tool-card" href="#calendar">
+    <a href="#calendar" class="tool-card">
       <span class="tool-icon">📅</span>
       <h3>Content Calendar</h3>
-      <p>Organize your upcoming uploads.</p>
+      <p>Organize your publishing schedule.</p>
       <span class="card-link">Open tool →</span>
     </a>
   </div>
@@ -72,48 +73,48 @@
 
 <section class="workspace" id="ideas">
   <div class="section-heading">
-    <p class="eyebrow">TOOL 01</p>
+    <span class="eyebrow">TOOL 01</span>
     <h2>Video Idea Generator</h2>
-    <p>Find ideas for your next YouTube upload.</p>
+    <p>Get ten concepts with hooks and storylines.</p>
   </div>
-  <div class="tool-panel">
-    <label for="ideaNiche">Your channel topic</label>
-    <input id="ideaNiche" placeholder="Example: Comedy">
-
+  <div class="panel">
+    <label for="ideaNiche">Channel niche or topic</label>
+    <input id="ideaNiche" placeholder="Example: Comedy, gaming, education">
     <label for="ideaFormat">Video format</label>
     <select id="ideaFormat">
       <option value="shorts">YouTube Shorts</option>
       <option value="long">Long-form video</option>
     </select>
-
-    <button onclick="generateIdeas()">Generate 5 ideas</button>
+    <button onclick="generateIdeas()">Generate ideas</button>
     <div id="ideaResults" class="results"></div>
   </div>
 </section>
 
 <section class="workspace" id="titles">
   <div class="section-heading">
-    <p class="eyebrow">TOOL 02</p>
+    <span class="eyebrow">TOOL 02</span>
     <h2>Title Generator</h2>
-    <p>Generate five title suggestions for your video.</p>
+    <p>Get ten title variations for your next upload.</p>
   </div>
-  <div class="tool-panel">
+  <div class="panel">
     <label for="titleTopic">Video topic</label>
-    <input id="titleTopic" placeholder="Example: Funny school moments">
-    <button onclick="generateTitles()">Generate 5 titles</button>
+    <input id="titleTopic" placeholder="Example: Funniest school moments">
+    <button onclick="generateTitles()">Generate titles</button>
     <div id="titleResults" class="results"></div>
   </div>
 </section>
 
 <section class="workspace" id="descriptions">
   <div class="section-heading">
-    <p class="eyebrow">TOOL 03</p>
+    <span class="eyebrow">TOOL 03</span>
     <h2>Description Builder</h2>
-    <p>Create a ready-to-edit YouTube description.</p>
+    <p>Create a structured description for your video.</p>
   </div>
-  <div class="tool-panel">
+  <div class="panel">
     <label for="descriptionTopic">Video topic</label>
     <input id="descriptionTopic" placeholder="Example: Comedy challenge">
+    <label for="descriptionDetails">What happens in the video?</label>
+    <textarea id="descriptionDetails" rows="4" placeholder="Describe the actual video, its main moments and audience..."></textarea>
     <button onclick="generateDescription()">Build description</button>
     <div id="descriptionResults" class="results"></div>
   </div>
@@ -121,39 +122,45 @@
 
 <section class="workspace" id="shorts">
   <div class="section-heading">
-    <p class="eyebrow">TOOL 04</p>
-    <h2>Shorts Planner</h2>
-    <p>Build a simple structure for your next Short.</p>
+    <span class="eyebrow">TOOL 04</span>
+    <h2>Shorts Script Planner</h2>
+    <p>Build a complete short-form video outline.</p>
   </div>
-  <div class="tool-panel">
+  <div class="panel">
     <label for="shortTopic">Shorts topic</label>
-    <input id="shortTopic" placeholder="Example: Unexpected funny moments">
-    <button onclick="generateShort()">Create Shorts plan</button>
+    <input id="shortTopic" placeholder="Example: When your friend lies">
+    <label for="shortStyle">Style</label>
+    <select id="shortStyle">
+      <option value="comedy">Comedy</option>
+      <option value="educational">Educational</option>
+      <option value="storytelling">Storytelling</option>
+      <option value="entertainment">Entertainment</option>
+    </select>
+    <button onclick="generateShort()">Create script</button>
     <div id="shortResults" class="results"></div>
   </div>
 </section>
 
 <section class="workspace" id="calendar">
   <div class="section-heading">
-    <p class="eyebrow">TOOL 05</p>
+    <span class="eyebrow">TOOL 05</span>
     <h2>Content Calendar</h2>
-    <p>Save and organize your planned video uploads.</p>
+    <p>Plan and save your upcoming content.</p>
   </div>
-  <div class="tool-panel">
-    <label for="calendarTitle">Video title</label>
-    <input id="calendarTitle" placeholder="Enter your planned video">
-
-    <label for="calendarDate">Upload date</label>
+  <div class="panel">
+    <label for="calendarTitle">Video title or topic</label>
+    <input id="calendarTitle" placeholder="Enter video topic">
+    <label for="calendarDate">Publishing date</label>
     <input id="calendarDate" type="date">
-
     <button onclick="addCalendarItem()">Add to calendar</button>
+    <button class="secondary-btn" onclick="generateCalendar()">Create 30-day plan</button>
     <div id="calendarResults" class="results"></div>
   </div>
 </section>
 </main>
 
 <footer>
-  <a href="#home" class="logo">Creator<span>Pilot</span></a>
+  <a class="logo" href="#home">Creator<span>Pilot</span></a>
   <p>Plan better. Create consistently.</p>
   <p>© 2026 CreatorPilot</p>
 </footer>
